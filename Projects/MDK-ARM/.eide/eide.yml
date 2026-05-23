@@ -1,0 +1,206 @@
+version: "4.1"
+name: atk_f103
+type: ARM
+deviceName: null
+packDir: null
+srcDirs: []
+virtualFolder:
+  name: <virtual_root>
+  files: []
+  folders:
+    - name: Startup
+      files:
+        - path: ../../Drivers/CMSIS/Device/ST/STM32F1xx/Source/Templates/arm/startup_stm32f103xe.s
+      folders: []
+    - name: User
+      files:
+        - path: ../../User/main.c
+        - path: ../../Drivers/CMSIS/Device/ST/STM32F1xx/Source/Templates/system_stm32f1xx.c
+        - path: ../../User/stm32f1xx_it.c
+      folders: []
+    - name: Drivers
+      files: []
+      folders:
+        - name: SYSTEM
+          files:
+            - path: ../../Drivers/SYSTEM/delay/delay.c
+            - path: ../../Drivers/SYSTEM/sys/sys.c
+            - path: ../../Drivers/SYSTEM/usart/usart.c
+          folders: []
+        - name: STM32F1xx_HAL_Driver
+          files:
+            - path: ../../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c
+            - path: ../../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c
+            - path: ../../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c
+            - path: ../../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c
+            - path: ../../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c
+            - path: ../../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c
+            - path: ../../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c
+            - path: ../../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c
+            - path: ../../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c
+            - path: ../../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_usart.c
+            - path: ../../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c
+            - path: ../../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c
+            - path: ../../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.c
+          folders: []
+        - name: BSP
+          files:
+            - path: ../../Drivers/BSP/LED/led.c
+            - path: ../../Drivers/BSP/LCD/lcd.c
+            - path: ../../Drivers/BSP/KEY/key.c
+            - path: ../../Drivers/BSP/SPI/spi.c
+            - path: ../../Drivers/BSP/NORFLASH/norflash.c
+            - path: ../../Drivers/BSP/AD7124/ad7124.c
+          folders: []
+    - name: Middlewares
+      files: []
+      folders:
+        - name: USMART
+          files:
+            - path: ../../Middlewares/USMART/usmart.c
+            - path: ../../Middlewares/USMART/usmart_config.c
+            - path: ../../Middlewares/USMART/usmart_port.c
+            - path: ../../Middlewares/USMART/usmart_str.c
+          folders: []
+    - name: Readme
+      files:
+        - path: ../../readme.txt
+      folders: []
+dependenceList: []
+outDir: build
+miscInfo:
+  uid: aefe83a453361d52a2654c807a816f8d
+targets:
+  SPI:
+    cppPreprocessAttrs:
+      defineList:
+        - USE_HAL_DRIVER
+        - STM32F103xE
+      incList:
+        - ../../Drivers/CMSIS/Device/ST/STM32F1xx/Include
+        - ../../Drivers/STM32F1xx_HAL_Driver/Inc
+        - ../../Drivers/CMSIS/Include
+        - ../../Drivers
+        - ../../User
+        - ../../Middlewares
+        - ../../Drivers/BSP
+        - .cmsis/include
+        - RTE/_SPI
+      libList: []
+    excludeList: []
+    settings: {}
+    toolchain: AC5
+    toolchainConfigMap:
+      AC5:
+        archExtensions: ""
+        cpuType: Cortex-M3
+        floatingPointHardware: none
+        options:
+          version: 4
+          afterBuildTasks: []
+          asm-compiler:
+            defines: []
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            CXX_FLAGS: --diag_suppress=1 --diag_suppress=1295
+            C_FLAGS: --diag_suppress=1 --diag_suppress=1295
+            c99-mode: true
+            one-elf-section-per-function: true
+            optimization: level-0
+            warnings: all-warnings
+          global:
+            output-debug-info: enable
+            use-microLIB: false
+          linker:
+            $outputTaskExcludes:
+              - .bin
+            output-format: elf
+            ro-base: "0x08000000"
+            rw-base: "0x20000000"
+            xo-base: ""
+        scatterFilePath: ../../User/SCRIPT
+        storageLayout:
+          RAM:
+            - id: 1
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: RAM
+            - id: 2
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: RAM
+            - id: 3
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: RAM
+            - id: 1
+              isChecked: true
+              mem:
+                size: "0xc000"
+                startAddr: "0x20000000"
+              noInit: false
+              tag: IRAM
+            - id: 2
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: IRAM
+          ROM:
+            - id: 1
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 2
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 3
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 1
+              isChecked: true
+              isStartup: true
+              mem:
+                size: "0x40000"
+                startAddr: "0x8000000"
+              tag: IROM
+            - id: 2
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: IROM
+        useCustomScatterFile: false
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ""
+        cpuInfo:
+          cpuName: "null"
+          vendor: "null"
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+    uploader: JLink

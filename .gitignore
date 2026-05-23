@@ -1,0 +1,44 @@
+# Keil MDK-ARM 项目文件
+*.o
+*.d
+*.crf
+*.lnp
+*.axf
+*.htm
+*.map
+*.sct
+*.hex
+*.bin
+*.elf
+*.lst
+*.log
+*.dep
+*.uvopt*
+*.uvgui*
+*.uvproj.bak
+*.uvproj.user
+JLinkLog.txt
+JLinkSettings.ini
+RTE/
+Drivers/CMSIS/Device/ST/STM32F1xx/Source/Templates/
+Output/
+Listings/
+*.iex
+*.i
+*.__i
+*.d
+*.crf
+*.lnp
+
+# IDE 配置
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 临时文件
+*.tmp
+*.bak
+*.old
