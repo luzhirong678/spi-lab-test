@@ -51,6 +51,7 @@ int main(void)
     norflash_init();                    /* ��ʼ��NORFLASH */
     printf("STM32F103 SPI TEST 20260523\r\n");
     printf("第二次修改\r\n");
+    printf("123456\r\n");
 //    lcd_show_string(30, 50, 200, 16, 16, "STM32", RED);
 //    lcd_show_string(30, 70, 200, 16, 16, "SPI TEST", RED);
 //    lcd_show_string(30, 90, 200, 16, 16, "ATOM@ALIENTEK", RED);
