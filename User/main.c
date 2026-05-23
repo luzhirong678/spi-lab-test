@@ -1,19 +1,19 @@
 /**
  ****************************************************************************************************
  * @file        main.c
- * @author      ÕýµãÔ­×ÓÍÅ¶Ó(ALIENTEK)
+ * @author      ï¿½ï¿½ï¿½ï¿½Ô­ï¿½ï¿½ï¿½Å¶ï¿½(ALIENTEK)
  * @version     V1.0
  * @date        2020-04-24
- * @brief       SPI ÊµÑé
- * @license     Copyright (c) 2020-2032, ¹ãÖÝÊÐÐÇÒíµç×Ó¿Æ¼¼ÓÐÏÞ¹«Ë¾
+ * @brief       SPI Êµï¿½ï¿½
+ * @license     Copyright (c) 2020-2032, ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¿Æ¼ï¿½ï¿½ï¿½ï¿½Þ¹ï¿½Ë¾
  ****************************************************************************************************
  * @attention
  *
- * ÊµÑéÆ½Ì¨:ÕýµãÔ­×Ó MiniSTM32 V4¿ª·¢°å
- * ÔÚÏßÊÓÆµ:www.yuanzige.com
- * ¼¼ÊõÂÛÌ³:www.openedv.com
- * ¹«Ë¾ÍøÖ·:www.alientek.com
- * ¹ºÂòµØÖ·:openedv.taobao.com
+ * Êµï¿½ï¿½Æ½Ì¨:ï¿½ï¿½ï¿½ï¿½Ô­ï¿½ï¿½ MiniSTM32 V4ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+ * ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æµ:www.yuanzige.com
+ * ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì³:www.openedv.com
+ * ï¿½ï¿½Ë¾ï¿½ï¿½Ö·:www.alientek.com
+ * ï¿½ï¿½ï¿½ï¿½ï¿½Ö·:openedv.taobao.com
  *
  ****************************************************************************************************
  */
@@ -27,10 +27,10 @@
 #include "./BSP/KEY/key.h"
 #include "./BSP/NORFLASH/norflash.h"
 
-/* ÒªÐ´Èëµ½FLASHµÄ×Ö·û´®Êý×é */
+/* ÒªÐ´ï¿½ëµ½FLASHï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
 //const uint8_t g_text_buf[] = {"STM32F103 SPI TEST"};
 const uint8_t g_text_buf[] = {"STM32F103 SPI TEST"};
-#define TEXT_SIZE sizeof(g_text_buf) /* TEXT×Ö·û´®³¤¶È */
+#define TEXT_SIZE sizeof(g_text_buf) /* TEXTï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
 
 int main(void)
 {
@@ -40,58 +40,58 @@ int main(void)
     uint32_t flashsize;
     uint16_t id = 0;
 
-    HAL_Init();                         /* ³õÊ¼»¯HAL¿â */
-    sys_stm32_clock_init(RCC_PLL_MUL9); /* ÉèÖÃÊ±ÖÓ, 72Mhz */
-    delay_init(72);                     /* ÑÓÊ±³õÊ¼»¯ */
-    usart_init(115200);                 /* ´®¿Ú³õÊ¼»¯Îª115200 */
-    usmart_dev.init(72);                /* ³õÊ¼»¯USMART */
-    led_init();                         /* ³õÊ¼»¯LED */
-//    lcd_init();                         /* ³õÊ¼»¯LCD */
-    key_init();                         /* ³õÊ¼»¯°´¼ü */
-    norflash_init();                    /* ³õÊ¼»¯NORFLASH */
-
+    HAL_Init();                         /* ï¿½ï¿½Ê¼ï¿½ï¿½HALï¿½ï¿½ */
+    sys_stm32_clock_init(RCC_PLL_MUL9); /* ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½, 72Mhz */
+    delay_init(72);                     /* ï¿½ï¿½Ê±ï¿½ï¿½Ê¼ï¿½ï¿½ */
+    usart_init(115200);                 /* ï¿½ï¿½ï¿½Ú³ï¿½Ê¼ï¿½ï¿½Îª115200 */
+    usmart_dev.init(72);                /* ï¿½ï¿½Ê¼ï¿½ï¿½USMART */
+    led_init();                         /* ï¿½ï¿½Ê¼ï¿½ï¿½LED */
+//    lcd_init();                         /* ï¿½ï¿½Ê¼ï¿½ï¿½LCD */
+    key_init();                         /* ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
+    norflash_init();                    /* ï¿½ï¿½Ê¼ï¿½ï¿½NORFLASH */
+    printf("STM32F103 SPI TEST 20260523\r\n");
 //    lcd_show_string(30, 50, 200, 16, 16, "STM32", RED);
 //    lcd_show_string(30, 70, 200, 16, 16, "SPI TEST", RED);
 //    lcd_show_string(30, 90, 200, 16, 16, "ATOM@ALIENTEK", RED);
-//    lcd_show_string(30, 110, 200, 16, 16, "KEY1:Write  KEY0:Read", RED); /* ÏÔÊ¾ÌáÊ¾ÐÅÏ¢ */
+//    lcd_show_string(30, 110, 200, 16, 16, "KEY1:Write  KEY0:Read", RED); /* ï¿½ï¿½Ê¾ï¿½ï¿½Ê¾ï¿½ï¿½Ï¢ */
 
-    id = norflash_read_id(); /* ¶ÁÈ¡FLASH ID */
+    id = norflash_read_id(); /* ï¿½ï¿½È¡FLASH ID */
 
-    while ((id == 0) || (id == 0XFFFF)) /* ¼ì²â²»µ½FLASHÐ¾Æ¬ */
+    while ((id == 0) || (id == 0XFFFF)) /* ï¿½ï¿½â²»ï¿½ï¿½FLASHÐ¾Æ¬ */
     {
         lcd_show_string(30, 130, 200, 16, 16, "FLASH Check Failed!", RED);
         delay_ms(500);
         lcd_show_string(30, 130, 200, 16, 16, "Please Check!      ", RED);
         delay_ms(500);
-        LED0_TOGGLE(); /* LED0ÉÁË¸ */
+        LED0_TOGGLE(); /* LED0ï¿½ï¿½Ë¸ */
     }
 
     lcd_show_string(30, 130, 200, 16, 16, "SPI FLASH Ready!", BLUE);
-    flashsize = 8 * 1024 * 1024;    /* FLASH ´óÐ¡Îª8M×Ö½Ú */
+    flashsize = 8 * 1024 * 1024;    /* FLASH ï¿½ï¿½Ð¡Îª8Mï¿½Ö½ï¿½ */
 
     while (1)
     {
         key = key_scan(0);
 
-        if (key == KEY1_PRES) /* KEY1°´ÏÂ,Ð´Èë */
+        if (key == KEY1_PRES) /* KEY1ï¿½ï¿½ï¿½ï¿½,Ð´ï¿½ï¿½ */
         {
-//            lcd_fill(0, 150, 239, 319, WHITE); /* Çå³ý°ëÆÁ */
+//            lcd_fill(0, 150, 239, 319, WHITE); /* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
 //            lcd_show_string(30, 150, 200, 16, 16, "Start Write FLASH....", BLUE);
             printf("Start Write FLASH....\r\n");
             printf("%s",g_text_buf);
 //            sprintf((char *)datatemp, "%s%d", (char *)g_text_buf, i);
-            norflash_write((uint8_t *)g_text_buf, flashsize - 100, TEXT_SIZE);      /* ´Óµ¹ÊýµÚ100¸öµØÖ·´¦¿ªÊ¼,Ð´ÈëSIZE³¤¶ÈµÄÊý¾Ý */
-//            lcd_show_string(30, 150, 200, 16, 16, "FLASH Write Finished!", BLUE); /* ÌáÊ¾´«ËÍÍê³É */
+            norflash_write((uint8_t *)g_text_buf, flashsize - 100, TEXT_SIZE);      /* ï¿½Óµï¿½ï¿½ï¿½ï¿½ï¿½100ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½Ê¼,Ð´ï¿½ï¿½SIZEï¿½ï¿½ï¿½Èµï¿½ï¿½ï¿½ï¿½ï¿½ */
+//            lcd_show_string(30, 150, 200, 16, 16, "FLASH Write Finished!", BLUE); /* ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
             printf("FLASH Write Finished!....\r\n");
         }
 
-        if (key == KEY0_PRES) /* KEY0°´ÏÂ,¶ÁÈ¡×Ö·û´®²¢ÏÔÊ¾ */
+        if (key == KEY0_PRES) /* KEY0ï¿½ï¿½ï¿½ï¿½,ï¿½ï¿½È¡ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ */
         {
 //            lcd_show_string(30, 150, 200, 16, 16, "Start Read FLASH... . ", BLUE);
             printf("Start Read FLASH...\r\n");
-            norflash_read(datatemp, flashsize - 100, TEXT_SIZE);                   /* ´Óµ¹ÊýµÚ100¸öµØÖ·´¦¿ªÊ¼,¶Á³öSIZE¸ö×Ö½Ú */
-//            lcd_show_string(30, 150, 200, 16, 16, "The Data Readed Is:   ", BLUE); /* ÌáÊ¾´«ËÍÍê³É */
-//            lcd_show_string(30, 170, 200, 16, 16, (char *)datatemp, BLUE);         /* ÏÔÊ¾¶Áµ½µÄ×Ö·û´® */
+            norflash_read(datatemp, flashsize - 100, TEXT_SIZE);                   /* ï¿½Óµï¿½ï¿½ï¿½ï¿½ï¿½100ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½Ê¼,ï¿½ï¿½ï¿½ï¿½SIZEï¿½ï¿½ï¿½Ö½ï¿½ */
+//            lcd_show_string(30, 150, 200, 16, 16, "The Data Readed Is:   ", BLUE); /* ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
+//            lcd_show_string(30, 170, 200, 16, 16, (char *)datatemp, BLUE);         /* ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ */
             printf("The Data Readed Is:%s\r\n",(char *)datatemp);
         }
 
@@ -99,7 +99,7 @@ int main(void)
 
         if (i == 20)
         {
-            LED0_TOGGLE(); /* LED0ÉÁË¸ */
+            LED0_TOGGLE(); /* LED0ï¿½ï¿½Ë¸ */
             i = 0;
         }
 
